@@ -1,0 +1,15 @@
+FROM ollama/ollama:latest
+
+# Set working directory
+WORKDIR /app
+
+# Copy startup script
+COPY startup.sh /startup.sh
+RUN chmod +x /startup.sh
+
+# Expose Ollama port
+EXPOSE 11434
+
+# Start Ollama and pull models
+CMD ["/startup.sh"]
+
